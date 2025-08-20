@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Techbusinesslive</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+           background-color: #999;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header {
+            background-color: white;
+            padding: 25px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            padding: 15px 20px;
+        }
+
+        .tech-logo {
+            background: #ff6b35;
+            color:black;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .siemens-logo {
+            color: black;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo-left img{
+            height: 42px;
+            max-width: 190px;
+            object-fit: contain;
+        }
+        .logo-right img {
+            height: 40px;
+            max-width: 100px;
+            object-fit: contain;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .webinar-badge {
+            
+            color: black;
+            padding: 6px 0px;
+            border-radius: 25px;
+            font-size: 20px;
+            font-weight: bold;
+           
+            margin-bottom: 15px;
+            display: inline-block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title {
+            color: black;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .date-time {
+            color: black;
+            font-size: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .register-btn-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 25px 30px;
+            background: white;
+        }
+
+        .greeting {
+            font-size: 17px;
+            margin-top: -20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #666;
+            
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .description p {
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .learn-section h3 {
+            color: #333;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+      .learn-section{
+        padding: 20px;
+        margin-bottom: 30px;
+       
+      }
+       
+      .learn-list li{
+ color: #333;
+      }
+
+
+        .closing-text {
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+            text-align: start;
+            font-size: 15px;
+        }
+
+        .register-btn-main {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+           margin-bottom: 20px;
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+           
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .footer-signature {
+            margin-bottom: 4px;
+        }
+
+        .footer-contact {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .footer-contact a {
+            color: blue;
+            text-decoration: none;
+        }
+
+        /* Responsive Media Queries */
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+        padding: 0 1px;
+    }
+
+    
+
+    .hero-image {
+        aspect-ratio: 4/3;
+    }
+
+    .title {
+        font-size: 1rem;
+    }
+
+    .date-time {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+.hero-image{
+        width: 100%;
+        height: 200px;
+    }
+    
+
+    .webinar-badge {
+        font-size: 1rem;
+    }
+
+    .title {
+        font-size: 0.9rem;
+    }
+
+    .date-time {
+        font-size: 0.8rem;
+    }
+
+    .register-btn-header {
+        padding: 10px 20px;
+        font-size: 0.8rem;
+    }
+
+    .register-btn-main {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+    <div class="logo-left">
+        <img src="https://techbusinesslive.cloud/redhat/images/techbusinesslive-logo-1.png" 
+             alt="Tech Business Live">
+    </div>
+    <div class="logo-right">
+        <img src="https://techbusinesslive.cloud/siemens/images/sie-logo-petrol-rgb.png" 
+             alt="SIEMENS">
+    </div>
+</div>
+            <div class="hero-image">
+                  <img src="https://techbusinesslive.cloud/siemens/images/banner-1.png" 
+                 alt="Predictive Maintenance" class="hero-image" width="600" height="338">
+            </div>
+            <div class="webinar-badge">THINKING AUTOMATION AHEAD WEBINAR SERIES</div>
+            <h1 class="title">Dynamic Drives & Integrated Robotics for Advanced Motion Control in SMEs</h1>
+            <div class="date-time">
+                <strong>LIVE WEBINAR</strong> | Tuesday, 19 August 2025 | 3:00 PM to 4:00 PM (IST)
+            </div>
+            <button class="register-btn-header floating"><a href="https://techbusinesslive.cloud/siemens/landing-page.html" style="text-decoration: none;color: white;">Register Now!</a></button>
+        </div>
+
+        <div class="content">
+            <div class="greeting">Greetings!</div>
+            <div class="description">
+Integrating robotics can be overwhelming - especially for SMEs.
+Brand-specific programming, complex multi-axis kinematics, and project delays add
+hidden costs to automation. SMEs often face steep training curves, high consulting
+fees, and lengthy commissioning time.
+                <br>
+                <p >But there's a better way. The Siemens way!</p>
+                
+               <p > Attend our exclusive webinar to discover how SIMATIC Kinematics Integrator and
+SIMATIC Robot Integrator can enable you to:</p>
+            </div>
+
+            <div class="learn-section">
+                
+                <ul class="learn-list">
+                    <li><strong>Integrate Multiple Robots</strong> – Manage and control robots from different manufacturers with a single interface using Siemens' TIA Portal.</li>
+                    <li><strong>Simplify Kinematics Operations</strong> – Easily configure, program, and commission up to 6-axis kinematics applications without any engineering system.</li>
+                    <li><strong>Cut Engineering Costs</strong> – Standardize your robotics integration, reduce training costs, and eliminate the need for external specialists.</li>
+                    <li><strong>Increase Speed and Efficiency</strong> – Accelerate commissioning and reduce downtime with efficient, automated solutions.</li>
+                </ul>
+            </div>
+
+            <div class="hero-image">
+                  <img src="https://techbusinesslive.cloud/siemens/images/banner-2.png" 
+                 alt="Predictive Maintenance" class="hero-image" width="600" height="600">
+            </div>
+
+            <div class="closing-text">
+               Join us live at 3 PM on 19th August to discover smarter, standardized and advanced motion control strategies!
+            </div>
+
+            <button class="register-btn-main"><a href="https://techbusinesslive.cloud/siemens/landing-page.html" style="text-decoration: none;color: white;">Register Now!</a></button>
+
+             <div class="footer-signature">
+                We look forward to your participation.
+                <br><br>
+                <p>With kind regards,</p>
+                <p><strong>Team Siemens</strong></p>
+                
+            </div>
+        </div>
+
+        <div class="footer">
+            Copyright © 2025 TechBusinessLive
+ <p>If you would like to change your communication preferences <a href="mailto:info@techbusinesslive.com" class="preferences-link">click here</a>.</p>
+        </div>
+    </div>
+</body>
+</html>

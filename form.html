@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techbusinesslive</title>
+    <link rel="shortcut icon" href="https://techbusinesslive.com/wp-content/uploads/2021/07/tbl-fav-32.png" type="image/x-icon" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lexend+Deca&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Lexend Deca', 'Helvetica Neue', Helvetica, sans-serif;
+        }
+
+        body {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header-banner {
+            padding: 20px 0;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            max-width: 120px;
+            width: 100%;
+            height: auto;
+        }
+
+        .right-logo {
+            max-width: 100px;
+            margin-left: 10px;
+        }
+
+        .right-logos {
+            display: flex;
+            align-items: center;
+        }
+
+        .endpoint-logo {
+            height: 40px;
+            margin-bottom: 10px;
+        }
+
+        .banner {
+            background-color: #0a0e2a;
+            color: white;
+            padding: 60px 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .banner h1 {
+            font-size: 2.5rem;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+
+        .main-content {
+            display: flex;
+            padding: 40px 0;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .content {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            font-size: 0.9rem;
+            box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form Styles */
+        .form-container {
+            background-color: #eeeeee;
+            border-radius: 8px;
+            width: 100%;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-header {
+            margin-bottom: 20px;
+        }
+
+        .form-header h2 {
+            color: #333;
+            margin: 0 0 10px 0;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: rgb(142, 219, 9);
+        }
+
+        /* Privacy checkbox */
+        .privacy-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 20px 0;
+            font-size: 15px;
+            color: #1b0a1f;
+        }
+
+        .privacy-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        /* Popup Overlay */
+        #thankYouPopup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        /* Popup Box */
+        .popup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: popupFadeIn 0.3s ease;
+        }
+
+        .popup-content h2 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .popup-content p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .close-btn:hover {
+            background: #555;
+        }
+
+        @keyframes popupFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header-banner">
+        <div class="logo-container">
+            <img src="https://techbusinesslive.cloud/redhat/images/techbusinesslive-logo-1.png" alt="Left Logo" class="logo" />
+            <div class="right-logos">
+                <img src="sie-logo-petrol-rgb.png" alt="Logo 2" class="logo right-logo" />
+            </div>
+        </div>
+    </div>
+
+    <div class="container main-content">
+        <div class="content">
+            <h3>AI at Industrial Scale Starts Here</h3>
+            <p>Today’s enterprises need more than just data centers — they need <strong>AI factories</strong>. NVIDIA AI Factory transforms raw data into intelligence at scale, turning AI from a long-term vision into a real-time business advantage.</p>
+        </div>
+
+        <div class="sidebar">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Request Information</h2>
+                </div>
+                <form id="my-form" action="https://formspree.io/f/xblkgdoy" method="post">
+                    <div class="form-group">
+                        <label for="fname">First Name*</label>
+                        <input type="text" id="fname" name="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lname">Last Name*</label>
+                        <input type="text" id="lname" name="last_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email*</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number*</label>
+                        <input type="number" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company Name*</label>
+                        <input type="text" id="company" name="company" required>
+                    </div>
+                    <div class="privacy-checkbox">
+                        <input type="checkbox" id="privacy" required />
+                        <label for="privacy">I agree to the privacy policy.</label>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thank You Popup -->
+    <div id="thankYouPopup">
+        <div class="popup-content">
+            <h2>Thank you for registering for the webinar!</h2>
+            <p>We will send you a confirmation by email.<br/>
+               We look forward to having you with us!</p>
+            <button onclick="closePopup()" class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>Copyright © 2025 Techbusinesslive</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('my-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const requiredFields = this.querySelectorAll('[required]');
+            let allFieldsValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    allFieldsValid = false;
+                    field.style.borderColor = '#ff4444';
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+
+            const emailField = document.getElementById('email');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(emailField.value)) {
+                allFieldsValid = false;
+                emailField.style.borderColor = '#ff4444';
+            }
+
+            if (allFieldsValid) {
+                const formData = new FormData(this);
+                fetch(this.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        showPopup();
+                        this.reset();
+                    } else {
+                        alert('There was a problem submitting your form.');
+                    }
+                })
+                .catch(() => {
+                    showPopup();
+                    this.reset();
+                });
+            } else {
+                alert('Please fill in all required fields correctly.');
+            }
+        });
+
+        function showPopup() {
+            document.getElementById('thankYouPopup').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePopup() {
+            document.getElementById('thankYouPopup').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('thankYouPopup').addEventListener('click', function(e) {
+            if (e.target === this) closePopup();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closePopup();
+        });
+    </script>
+</body>
+</html>
